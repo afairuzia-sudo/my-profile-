@@ -903,7 +903,7 @@
      TRAINING & CERTIFICATIONS
 ========================================================= -->
 
-<section class="section education-section training-section">
+<section class="section training-section">
 
     <div class="section-label">
         TRAINING
@@ -1284,6 +1284,8 @@ window.addEventListener("click", function(event) {
                   "Supported product placement and day-to-day retail operations."],
                  "This is where my foundation was built: fast-paced coordination in an environment with multiple stakeholders and constantly changing priorities — the same pattern I now handle at the founder's office level."]
             ],
+            trainingLabel: "TRAINING",
+            training: [["MCKINSEY.ORG", "Forward Program", "Online learning program covering structured problem-solving, effective communication, adaptable mindsets and a foundational digital toolkit.", "VERIFY ON CREDLY ↗", "Completed Dec 2026"]],
             educationLabel: "EDUCATION",
             education: [["UNIVERSITY PROKLAMASI 45", "Bachelor’s in Psychology", "2023–Present"], ["HARAPAN MEKAR HIGH SCHOOL", "Science", "Graduated 2015"]],
             offerLabel: "WORK WITH ME",
@@ -1368,6 +1370,8 @@ window.addEventListener("click", function(event) {
                   "Mendukung product placement dan operasional retail sehari-hari."],
                  "Di sinilah fondasi saya terbentuk: koordinasi cepat dalam lingkungan dengan banyak stakeholder dan prioritas yang terus berubah — pola yang sekarang saya tangani di level founder's office."]
             ],
+            trainingLabel: "PELATIHAN",
+            training: [["MCKINSEY.ORG", "Forward Program", "Program belajar online yang mencakup problem-solving terstruktur, komunikasi yang efektif, mindset adaptif, dan dasar digital toolkit.", "VERIFIKASI DI CREDLY ↗", "Selesai Des 2026"]],
             educationLabel: "PENDIDIKAN",
             education: [["UNIVERSITY PROKLAMASI 45", "S1 Psikologi", "2023–Sekarang"], ["HARAPAN MEKAR HIGH SCHOOL", "IPA", "Lulus 2015"]],
             offerLabel: "BEKERJA SAMA",
@@ -1493,6 +1497,19 @@ window.addEventListener("click", function(event) {
                 setText(item.querySelector(".experience-role"), data[3]);
                 item.querySelectorAll(".experience-points li").forEach((li, j) => setText(li, data[4][j]));
                 setText(item.querySelector(".experience-context"), data[5]);
+            });
+        }
+
+        const training = document.querySelector(".training-section");
+        if (training) {
+            setText(training.querySelector(".section-label"), t.trainingLabel);
+            training.querySelectorAll(".education-item").forEach((item, i) => {
+                const data = t.training[i];
+                setText(item.querySelector(".education-school"), data[0]);
+                setText(item.querySelector("h3"), data[1]);
+                setText(item.querySelector(".training-desc"), data[2]);
+                setText(item.querySelector(".training-verify"), data[3]);
+                setText(item.querySelector(".education-period"), data[4]);
             });
         }
 
